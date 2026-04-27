@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Last Words — Texas Death Row</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #1e1118;
+  --bg2:       #2a1822;
+  --bg3:       #38202e;
+  --bg-embed:  #f0e8de;
+  --border:    rgba(255,180,100,0.12);
+  --border2:   rgba(255,180,100,0.22);
+  --text:      #f5e6d0;
+  --text-soft: #c4956a;
+  --text-dim:  #7a5040;
+  --sun:       #e8702a;
+  --sun-soft:  #b85520;
+  --sun-glow:  rgba(232,112,42,0.13);
+  --horizon:   #e0a84e;
+  --dusk:      #9b3a6b;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+.mono {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68em;
+  letter-spacing: .1em;
+}
+
+.col {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.col--wide {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* ══ HERO ══ */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 2rem 5rem;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+  background: radial-gradient(ellipse at 50% 120%, #7a2820 0%, #3d1535 40%, #1e1118 70%);
+}
+
+.hero__glow {
+  position: absolute;
+  bottom: -80px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 700px;
+  height: 300px;
+  background: radial-gradient(ellipse, rgba(244,129,58,0.25) 0%, rgba(156,58,107,0.1) 50%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero__inner {
+  max-width: 640px;
+  margin: 0 auto;
+  width: 100%;
+  position: relative;
+}
+
+.hero__kicker {
+  font-family: 'DM Mono', monospace;
+  font-size: .62rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--horizon);
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+
+.hero__kicker::before {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background: var(--horizon);
+  display: block;
+}
+
+.hero h1 {
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -.02em;
+  margin-bottom: .75rem;
+  color: var(--text);
+}
+
+.hero h1 em {
+  font-style: normal;
+  font-weight: 300;
+  color: var(--text-soft);
+  display: block;
+  font-size: .55em;
+  letter-spacing: .01em;
+  margin-top: .4rem;
+}
+
+.hero__sub {
+  font-size: 1rem;
+  color: var(--text-soft);
+  font-weight: 300;
+  max-width: 460px;
+  line-height: 1.7;
+  margin-bottom: 2.5rem;
+}
+
+.hero__stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+}
+
+.hero__stat {
+  background: rgba(18,8,14,0.7);
+  padding: 1.25rem 1rem;
+  backdrop-filter: blur(4px);
+}
+
+.hero__stat-num {
+  font-size: 1.7rem;
+  font-weight: 600;
+  color: var(--sun);
+  display: block;
+  line-height: 1;
+  margin-bottom: .3rem;
+}
+
+.hero__stat-label {
+  font-family: 'DM Mono', monospace;
+  font-size: .55rem;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  line-height: 1.5;
+}
+
+/* ══ SECTIONS ══ */
+.section {
+  padding: 5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.section:last-of-type { border-bottom: none; }
+
+.tag {
+  font-family: 'DM Mono', monospace;
+  font-size: .6rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  margin-bottom: 1.25rem;
+}
+
+.tag .n {
+  color: var(--sun);
+  border: 1px solid var(--sun-soft);
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .55rem;
+}
+
+h2 {
+  font-size: clamp(1.7rem, 4vw, 2.6rem);
+  font-weight: 600;
+  letter-spacing: -.02em;
+  line-height: 1.15;
+  margin-bottom: .6rem;
+  color: var(--text);
+}
+
+h2 em {
+  font-style: italic;
+  font-weight: 300;
+  color: var(--sun);
+}
+
+.deck {
+  font-size: .95rem;
+  color: var(--text-soft);
+  max-width: 480px;
+  line-height: 1.65;
+  margin-bottom: 2.5rem;
+  font-weight: 300;
+}
+
+/* ══ TABLEAU ══ */
+.tableau-wrap {
+  margin: 0 0 2.5rem;
+  border: 1px solid rgba(200,140,80,0.25);
+  background: #f0e8de;
+  border-radius: 2px;
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Scale the tableau object down to fit the container */
+.tableau-wrap .tableauPlaceholder {
+  width: 100% !important;
+  overflow: hidden;
+}
+
+.tableau-wrap object {
+  display: block;
+  transform-origin: top left;
+  max-width: 100%;
+}
+
+/* ══ PULL QUOTE ══ */
+.pull {
+  margin: 2.5rem 0;
+  padding: 1.75rem 1.75rem 1.75rem 2rem;
+  border-left: 2px solid var(--sun);
+  background: var(--bg2);
+}
+
+.pull p {
+  font-size: 1.05rem;
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--text);
+  margin-bottom: .75rem;
+}
+
+.pull cite {
+  font-family: 'DM Mono', monospace;
+  font-size: .58rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--sun);
+  font-style: normal;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+
+.pull cite::before {
+  content: '';
+  width: 16px;
+  height: 1px;
+  background: var(--sun);
+  display: block;
+}
+
+/* ══ BODY COPY ══ */
+.body-text p {
+  font-size: .98rem;
+  color: var(--text-soft);
+  margin-bottom: 1.1rem;
+  line-height: 1.8;
+  font-weight: 300;
+}
+
+.body-text p strong { color: var(--text); font-weight: 500; }
+.body-text p em { color: var(--horizon); font-style: italic; }
+
+/* ══ STAT ROW ══ */
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  margin: 2rem 0;
+}
+
+.stat-row__item {
+  background: var(--bg2);
+  padding: 1.25rem 1rem;
+  text-align: center;
+}
+
+.stat-row__num {
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--sun);
+  display: block;
+  line-height: 1;
+  margin-bottom: .3rem;
+}
+
+.stat-row__label {
+  font-family: 'DM Mono', monospace;
+  font-size: .55rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  line-height: 1.5;
+}
+
+/* ══ 2-COL FINDINGS ══ */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  margin: 2rem 0;
+}
+
+.find {
+  background: var(--bg2);
+  padding: 1.5rem;
+}
+
+.find__label {
+  font-family: 'DM Mono', monospace;
+  font-size: .58rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--sun);
+  display: block;
+  margin-bottom: .5rem;
+}
+
+.find h4 {
+  font-size: .95rem;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: .4rem;
+  line-height: 1.3;
+}
+
+.find p {
+  font-size: .82rem;
+  color: var(--text-soft);
+  line-height: 1.6;
+  font-weight: 300;
+}
+
+/* ══ CLOSING QUOTE ══ */
+.closing {
+  padding: 5rem 0 4rem;
+  text-align: center;
+}
+
+.closing__quote {
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--text-soft);
+  line-height: 1.7;
+  max-width: 540px;
+  margin: 0 auto 1.5rem;
+}
+
+.closing__cite {
+  font-family: 'DM Mono', monospace;
+  font-size: .6rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--sun);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+}
+
+.closing__cite::before,
+.closing__cite::after {
+  content: '';
+  width: 20px;
+  height: 1px;
+  background: var(--sun);
+  display: block;
+}
+
+.closing__question {
+  margin-top: 3rem;
+  padding: 2rem;
+  background: var(--sun-glow);
+  border: 1px solid rgba(244,129,58,0.2);
+  font-size: 1.05rem;
+  color: var(--text);
+  font-weight: 400;
+  line-height: 1.7;
+  max-width: 520px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ══ FOOTER ══ */
+footer {
+  padding: 2.5rem 2rem;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+
+footer p {
+  font-family: 'DM Mono', monospace;
+  font-size: .58rem;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  line-height: 2;
+}
+
+footer a { color: var(--text-soft); text-decoration: none; }
+
+/* ══ SCROLL FADE ══ */
+.fade {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.fade.in { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 580px) {
+  .hero__stats, .stat-row { grid-template-columns: 1fr 1fr; }
+  .two-col { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══ HERO ══════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero__glow"></div>
+  <div class="hero__inner">
+    <div class="hero__kicker">Texas Death Row · 1982 – 2026</div>
+    <h1>Last Words
+      <em>A pattern no one expected.</em>
+    </h1>
+    <p class="hero__sub">
+      598 executions. 589 final statements. Texas has published death row inmates last words for the last 40 years, when you have nothing left to lose and no one left to perform for, what do you say? Do these inmates express anger or defiance, or an even stronger, more human force.
+    </p>
+    <div class="hero__stats">
+      <div class="hero__stat">
+        <span class="hero__stat-num">598</span>
+        <span class="hero__stat-label">Executed<br>1982–2026</span>
+      </div>
+      <div class="hero__stat">
+        <span class="hero__stat-num">98.5%</span>
+        <span class="hero__stat-label">Chose to<br>speak</span>
+      </div>
+      <div class="hero__stat">
+        <span class="hero__stat-num">Love</span>
+        <span class="hero__stat-label">Most common<br>theme</span>
+      </div>
+      <div class="hero__stat">
+        <span class="hero__stat-num">6</span>
+        <span class="hero__stat-label">Statements<br>of anger</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ VIZ 1: WORD CLOUD ════════════════════════════ -->
+<section class="section">
+  <div class="col">
+    <div class="tag fade"><span class="n">1</span> Word cloud</div>
+    <h2 class="fade">The words they <em>chose</em></h2>
+    <p class="deck fade">
+      Most common words from 589 final statements, sized by frequency.
+      Across any combonation of race, age, or time, the most common theme is always love.
+    </p>
+  </div>
+
+  <div class="col--wide">
+    <div class="tableau-wrap fade">
+      <div class='tableauPlaceholder' id='viz1777321841365' style='position: relative'>
+        <noscript>
+          <a href='#'><img alt='Dashboard 1' src='https://public.tableau.com/static/images/CS/CSCE567Final_17773209673410/Dashboard1/1_rss.png' style='border: none' /></a>
+        </noscript>
+        <object class='tableauViz' style='display:none;'>
+          <param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' />
+          <param name='embed_code_version' value='3' />
+          <param name='site_root' value='' />
+          <param name='name' value='CSCE567Final_17773209673410/Dashboard1' />
+          <param name='tabs' value='no' />
+          <param name='toolbar' value='yes' />
+          <param name='static_image' value='https://public.tableau.com/static/images/CS/CSCE567Final_17773209673410/Dashboard1/1.png' />
+          <param name='animate_transition' value='yes' />
+          <param name='display_static_image' value='yes' />
+          <param name='display_spinner' value='yes' />
+          <param name='display_overlay' value='yes' />
+          <param name='display_count' value='yes' />
+          <param name='language' value='en-US' />
+          <param name='filter' value='publish=yes' />
+        </object>
+      </div>
+      <script type='text/javascript'>
+        var divElement = document.getElementById('viz1777321841365');
+        var vizElement = divElement.getElementsByTagName('object')[0];
+
+        var TABLEAU_WIDTH = 1200;
+        var TABLEAU_HEIGHT = 927;
+
+        function resizeViz() {
+          var containerW = divElement.parentElement.offsetWidth;
+          var scale = Math.min(1, containerW / TABLEAU_WIDTH);
+          var scaledH = Math.round(TABLEAU_HEIGHT * scale);
+
+          vizElement.style.width  = TABLEAU_WIDTH + 'px';
+          vizElement.style.height = TABLEAU_HEIGHT + 'px';
+          vizElement.style.transform = 'scale(' + scale + ')';
+          vizElement.style.transformOrigin = 'top left';
+
+          divElement.parentElement.style.height = scaledH + 'px';
+          divElement.style.height = scaledH + 'px';
+        }
+
+        resizeViz();
+        window.addEventListener('resize', resizeViz);
+
+        var scriptElement = document.createElement('script');
+        scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+        vizElement.parentNode.insertBefore(scriptElement, vizElement);
+      </script>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="body-text fade">
+      <p>
+        <strong>Love</strong> appears 830 times. <strong>Sorry</strong>, 298.
+        <strong>Forgive</strong>, 166. <strong>Hate</strong>, 42.
+        For every word of anger in this dataset, there are twenty of love or remorse.
+      </p>
+      <p>
+        Filter by race, age, or decade — the shape barely changes.
+        These are not performed words. There is no one left to perform for.
+      </p>
+    </div>
+
+    <div class="pull fade">
+      <p>"I am sorry for everything that I have done. I take the full blame for this.
+      I am sorry and forgive me."</p>
+      <cite>Humberto Leal — executed 2011</cite>
+    </div>
+
+    <div class="stat-row fade">
+      <div class="stat-row__item">
+        <span class="stat-row__num">830</span>
+        <span class="stat-row__label">"Love"<br>spoken</span>
+      </div>
+      <div class="stat-row__item">
+        <span class="stat-row__num">298</span>
+        <span class="stat-row__label">"Sorry"<br>spoken</span>
+      </div>
+      <div class="stat-row__item">
+        <span class="stat-row__num">166</span>
+        <span class="stat-row__label">"Forgive"<br>spoken</span>
+      </div>
+      <div class="stat-row__item">
+        <span class="stat-row__num">42</span>
+        <span class="stat-row__label">"Hate"<br>spoken</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ VIZ 2: STREAM GRAPH ══════════════════════════ -->
+<section class="section">
+  <div class="col">
+    <div class="tag fade"><span class="n">2</span> Stream graph</div>
+    <h2 class="fade">Forty years of <em>remorse</em></h2>
+    <p class="deck fade">
+      Eight emotional themes tracked year by year.
+      The pattern holds; Love and Faith prevail, and Anger is nearly invisible.
+      So what does that mean? Are these inmates really repentant, or are they just saying what they think they should say? The consistency over time suggests the former — if it were a performance, you would expect it to shift with changing norms and coaching. But the emotional makeup of these statements has not changed since 1982, even as the number of executions rose and fell. It seems to be a genuine expression of how these people feel in their final moments. Maybe we can fight to change people who made mistakes at a weak time in their life, instead of removing their right to be alive.
+    </p>
+  </div>
+
+  <div class="col--wide">
+    <div class="tableau-wrap fade">
+      <div class='tableauPlaceholder' id='viz_stream' style='position: relative'>
+        <noscript>
+          <a href='#'><img alt='CSCE 567 Final stream' src='https://public.tableau.com/static/images/CS/CSCE567Final_17773209673410/Sheet2/1_rss.png' style='border: none' /></a>
+        </noscript>
+        <object class='tableauViz' style='display:none;'>
+          <param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' />
+          <param name='embed_code_version' value='3' />
+          <param name='site_root' value='' />
+          <param name='name' value='CSCE567Final_17773209673410/Sheet2' />
+          <param name='tabs' value='no' />
+          <param name='toolbar' value='yes' />
+          <param name='animate_transition' value='yes' />
+          <param name='display_static_image' value='yes' />
+          <param name='display_spinner' value='yes' />
+          <param name='display_overlay' value='yes' />
+          <param name='display_count' value='yes' />
+          <param name='language' value='en-US' />
+          <param name='filter' value='publish=yes' />
+        </object>
+      </div>
+      <script type='text/javascript'>
+        var divStream = document.getElementById('viz_stream');
+        var vizStream = divStream.getElementsByTagName('object')[0];
+        var STREAM_W = 1200, STREAM_H = 927;
+        function resizeStream() {
+          var containerW = divStream.parentElement.offsetWidth;
+          var scale = Math.min(1, containerW / STREAM_W);
+          vizStream.style.width  = STREAM_W + 'px';
+          vizStream.style.height = STREAM_H + 'px';
+          vizStream.style.transform = 'scale(' + scale + ')';
+          vizStream.style.transformOrigin = 'top left';
+          divStream.parentElement.style.height = Math.round(STREAM_H * scale) + 'px';
+          divStream.style.height = Math.round(STREAM_H * scale) + 'px';
+        }
+        resizeStream();
+        window.addEventListener('resize', resizeStream);
+        var scriptStream = document.createElement('script');
+        scriptStream.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+        vizStream.parentNode.insertBefore(scriptStream, vizStream);
+      </script>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="body-text fade">
+      <p>
+        Love and faith are the widest bands — every single year.
+        The anger band is nearly invisible across four decades.
+        <strong>Only 6 out of 589 statements were dominated by anger.</strong>
+      </p>
+      <p>
+        The peak years around 2000 are wide because Texas executed 40 people that year —
+        not because the emotions were any different. The ratio stayed the same.
+      </p>
+    </div>
+
+    <div class="two-col fade">
+      <div class="find">
+        <span class="find__label">widest stream</span>
+        <h4>Love &amp; Faith</h4>
+        <p>Dominant in every year of the dataset without exception.</p>
+      </div>
+      <div class="find">
+        <span class="find__label">thinnest stream</span>
+        <h4>Anger — just 6</h4>
+        <p>The emotion most people expect to see is the rarest one found.</p>
+      </div>
+      <div class="find">
+        <span class="find__label">never disappears</span>
+        <h4>Innocence claims</h4>
+        <p>22 statements dominated by claims of innocence — a thin but unbroken line.</p>
+      </div>
+      <div class="find">
+        <span class="find__label">40+ years</span>
+        <h4>No meaningful shift</h4>
+        <p>The emotional makeup has not changed since 1982, suggesting it is genuine.</p>
+      </div>
+    </div>
+
+    <div class="pull fade">
+      <p>"I would like to say that I did not kill Bobby Lambert. That I'm an innocent
+      black man that is being murdered. There is overwhelming evidence that has never
+      been heard in any court of America."</p>
+      <cite>Gary Graham — executed June 22, 2000</cite>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ VIZ 3: BAR CHART ═════════════════════════════ -->
+<section class="section">
+  <div class="col">
+    <div class="tag fade"><span class="n">3</span> Bar chart</div>
+    <h2 class="fade">When the state <em>executed the most</em></h2>
+    <p class="deck fade">
+      Executions per year. The tallest bars trace a political era,
+      not a moral one. 
+    </p>
+  </div>
+
+  <div class="col--wide">
+    <div class="tableau-wrap fade">
+      <div class='tableauPlaceholder' id='viz_bar' style='position: relative'>
+        <noscript>
+          <a href='#'><img alt='CSCE 567 Final bar' src='https://public.tableau.com/static/images/CS/CSCE567Final_17773209673410/Sheet4/1_rss.png' style='border: none' /></a>
+        </noscript>
+        <object class='tableauViz' style='display:none;'>
+          <param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' />
+          <param name='embed_code_version' value='3' />
+          <param name='site_root' value='' />
+          <param name='name' value='CSCE567Final_17773209673410/Sheet4' />
+          <param name='tabs' value='no' />
+          <param name='toolbar' value='yes' />
+          <param name='animate_transition' value='yes' />
+          <param name='display_static_image' value='yes' />
+          <param name='display_spinner' value='yes' />
+          <param name='display_overlay' value='yes' />
+          <param name='display_count' value='yes' />
+          <param name='language' value='en-US' />
+          <param name='filter' value='publish=yes' />
+        </object>
+      </div>
+      <script type='text/javascript'>
+        var divBar = document.getElementById('viz_bar');
+        var vizBar = divBar.getElementsByTagName('object')[0];
+        var BAR_W = 1200, BAR_H = 927;
+        function resizeBar() {
+          var containerW = divBar.parentElement.offsetWidth;
+          var scale = Math.min(1, containerW / BAR_W);
+          vizBar.style.width  = BAR_W + 'px';
+          vizBar.style.height = BAR_H + 'px';
+          vizBar.style.transform = 'scale(' + scale + ')';
+          vizBar.style.transformOrigin = 'top left';
+          divBar.parentElement.style.height = Math.round(BAR_H * scale) + 'px';
+          divBar.style.height = Math.round(BAR_H * scale) + 'px';
+        }
+        resizeBar();
+        window.addEventListener('resize', resizeBar);
+        var scriptBar = document.createElement('script');
+        scriptBar.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+        vizBar.parentNode.insertBefore(scriptBar, vizBar);
+      </script>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="body-text fade">
+      <p>
+        One execution in 1982. <strong>Forty in the year 2000.</strong>
+        The climb tracks the tough-on-crime legislation of the 1990s —
+        mandatory minimums, expanded death eligibility, political incentives to be severe.
+      </p>
+      <p>
+        After 2000 the bars fall steadily, driven by DNA exonerations and growing public
+        doubt. The system began to question itself. But the people sentenced in the peak years
+        were still waiting on death row — and when their time came,
+        <em>most of them said sorry.</em>
+      </p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ CLOSING ══════════════════════════════════════ -->
+<section class="closing">
+  <div class="col">
+    <p class="closing__quote fade">
+      "I am not the same person that I used to be. That person is dead. The old is gone."
+    </p>
+    <div class="closing__cite fade">Michael Hall — executed 2011</div>
+
+    <div class="closing__question fade">
+      If the goal of capital punishment is justice — and if the condemned consistently
+      show remorse, love, and change in their final moments —
+      <strong>then who, exactly, is the punishment for?</strong>
+    </div>
+
+    <div class="body-text fade" style="margin-top:2.5rem;text-align:left;">
+      <p>
+        This data does not erase the crimes, or the pain of victims and their families.
+        It asks a harder question: whether a system that cannot hear what it produces
+        is a system that can deliver justice at all.
+      </p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ FOOTER ════════════════════════════════════════ -->
+<footer>
+  <p>
+    Data: Texas Department of Criminal Justice ·
+    <a href="https://www.tdcj.texas.gov/death_row/dr_executed_offenders.html" target="_blank">
+      tdcj.texas.gov
+    </a>
+    · 598 records · 1982–2026
+  </p>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade').forEach(el => obs.observe(el));
+</script>
+
+</body>
+</html>
